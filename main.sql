@@ -25,6 +25,12 @@ create table pessoaFisica(
     FOREIGN KEY (naturalidade_id) references cidade(id)
 ); 
 
+create table Nacionalidade(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    FOREIGN KEY (pessoaFisica_id) references pessoaFisica(id),
+    FOREIGN KEY (pais_id) references pais(id)
+);
+
 create table vacinador(
     id INT AUTO_INCREMENT PRIMARY KEY,
     identificacao INT UNIQUE NOT NULL,
@@ -55,6 +61,33 @@ create table protecao(
     id INT AUTO_INCREMENT PRIMARY KEY,
     FOREIGN KEY (vacina_id) references vacina(id),
     FOREIGN KEY (doenca_id) references doenca(id)
-
 );
 
+create table lote(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    numero INT NOT NULL,
+    fabricacao DATE NOT NULL,
+    validade DATE NOT NULL,
+    FOREIGN KEY (vacina_id) references vacina(id)
+);
+
+create table tipoUnidHospitalar(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    tipo VARCHAR(100) NOT NULL
+);
+
+create table unidHospitalar(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    FOREIGN KEY (tipo_id) references tipoUnidHospitalar(id)
+);
+
+create table vacinacao(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    dataVacinacao DATE NOT NULL,
+    dose INT NOT NULL,
+    FOREIGN KEY (paciente_id) references pessoaFisica(id),
+    FOREIGN KEY (vacinador_id) references vacinador(id),
+    FOREIGN KEY (lote_id) references lote(id),
+    FOREIGN KEY (unidHospitalar_id) references unidHospitalar(id)
+);

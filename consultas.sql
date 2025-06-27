@@ -153,7 +153,6 @@ DELIMITER $$
 
 CREATE PROCEDURE RelatorioDeVacinacaoComCursor()
 BEGIN
-    -- Variáveis para armazenar os dados do cursor
     DECLARE done INT DEFAULT FALSE;
     DECLARE data_vacinacao DATE;
     DECLARE nome_paciente VARCHAR(100);
@@ -161,7 +160,6 @@ BEGIN
     DECLARE nome_fabricante VARCHAR(100);
     DECLARE resultado_final TEXT DEFAULT '';
 
-    -- Declaração do Cursor
     DECLARE cur_vacinacao CURSOR FOR
         SELECT
             v.dataVacinacao,
@@ -176,22 +174,17 @@ BEGIN
         JOIN pessoaJuridica pj ON vac.laboratorio_id = pj.id
         ORDER BY v.dataVacinacao;
 
-    -- Handler para quando o cursor não encontrar mais linhas
     DECLARE CONTINUE HANDLER FOR NOT FOUND SET done = TRUE;
 
-    -- Abrindo o cursor
     OPEN cur_vacinacao;
 
     read_loop: LOOP
-        -- Obtendo a próxima linha
         FETCH cur_vacinacao INTO data_vacinacao, nome_paciente, numero_lote, nome_fabricante;
 
-        -- Se não houver mais linhas, sai do loop
         IF done THEN
             LEAVE read_loop;
         END IF;
 
-        -- Concatenando o resultado em uma única string
         SET resultado_final = CONCAT(
             resultado_final,
             'Data: ', data_vacinacao,
@@ -202,15 +195,12 @@ BEGIN
         );
     END LOOP;
 
-    -- Fechando o cursor
     CLOSE cur_vacinacao;
 
-    -- Exibindo o resultado final
     SELECT resultado_final AS Relatorio;
 
 END$$
 
 DELIMITER ;
 
--- Executando o procedimento para ver o resultado do cursor
 CALL RelatorioDeVacinacaoComCursor();

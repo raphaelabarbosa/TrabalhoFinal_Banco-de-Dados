@@ -1,9 +1,9 @@
 -- Banco de dados Vacinação: Criação das tabelas
-
+--Questão 1
 -- Locais
 create table pais(
     id INT AUTO_INCREMENT PRIMARY KEY,
-    nome VARCHAR(100) NOT NULL,
+    nome VARCHAR(100) NOT NULL
 );
 
 create table estado(
@@ -23,7 +23,7 @@ create table cidade(
 -- Pessoa Física
 create table pessoaFisica(
     id INT AUTO_INCREMENT PRIMARY KEY,
-    CPF INT UNIQUE NOT NULL,
+    CPF char(11) UNIQUE NOT NULL,
     nome VARCHAR(100) NOT NULL,
     nomeSocial VARCHAR(100),
     dataNacimento DATE NOT NULL,
@@ -43,7 +43,7 @@ create table nacionalidade(
 -- Profissional da saúde
 create table vacinador(
     id INT AUTO_INCREMENT PRIMARY KEY,
-    identificacao INT UNIQUE NOT NULL,
+    identificacao char(10) UNIQUE NOT NULL,
     pessoaFisica_id INT NOT NULL,
     FOREIGN KEY (pessoaFisica_id) references pessoaFisica(id)
 ); 
@@ -51,12 +51,9 @@ create table vacinador(
 -- Laboratórios e Unidades de Saúde
 create table pessoaJuridica(
     id INT AUTO_INCREMENT PRIMARY KEY,
-    CNPJ INT UNIQUE NOT NULL,
+    CNPJ char(14) UNIQUE NOT NULL,
     razaoSocial VARCHAR(100) NOT NULL,
-    nomeFantasia VARCHAR(100) NOT NULL,
-    dataNacimento DATE,
-    naturalidade_id INT NOT NULL,
-    FOREIGN KEY (naturalidade_id) references cidade(id)
+    nomeFantasia VARCHAR(100) NOT NULL
 ); 
 
 create table tipoUnidHospitalar(
@@ -107,45 +104,14 @@ create table lote(
 
 create table vacinacao(
     id INT AUTO_INCREMENT PRIMARY KEY,
-    dataVacinacao DATE NOT NULL,
+    dataVacinacao DATE,
     dose INT NOT NULL,
     paciente_id INT NOT NULL,
-    vacina_id INT NOT NULL,
+    vacinador_id INT NOT NULL,
     lote_id INT NOT NULL,
     unidHospitalar_id INT NOT NULL,
     FOREIGN KEY (paciente_id) references pessoaFisica(id),
     FOREIGN KEY (vacinador_id) references vacinador(id),
     FOREIGN KEY (lote_id) references lote(id),
     FOREIGN KEY (unidHospitalar_id) references unidHospitalar(id)
-);
-
--- Endereço e contato
-create table endereco(
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    logradouro VARCHAR(200) NOT NULL,
-    numero VARCHAR(20) NOT NULL,
-    complemento VARCHAR(100),
-    bairro VARCHAR(100) NOT NULL,
-    cep VARCHAR(8) NOT NULL,
-    cidade_id INT NOT NULL,
-    pessoaFisica_id INT NULL,
-    pessoaJuridica_id INT NULL,
-    unidHospitalar_id INT NULL,
-    FOREIGN KEY (cidade_id) REFERENCES cidade(id),
-    FOREIGN KEY (pessoaFisica_id) REFERENCES pessoaFisica(id),
-    FOREIGN KEY (pessoaJuridica_id) REFERENCES pessoaJuridica(id),
-    FOREIGN KEY (unidHospitalar_id) REFERENCES unidHospitalar(id)
-);
-
-create table telefone (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    ddd VARCHAR(2) NOT NULL,
-    numero VARCHAR(9) NOT NULL,
-    tipo VARCHAR(20),
-    pessoaFisica_id INT NULL,
-    pessoaJuridica_id INT NULL,
-    unidHospitalar_id INT NULL,
-    FOREIGN KEY (pessoaFisica_id) REFERENCES pessoaFisica(id),
-    FOREIGN KEY (pessoaJuridica_id) REFERENCES pessoaJuridica(id),
-    FOREIGN KEY (unidHospitalar_id) REFERENCES unidHospitalar(id)
 );

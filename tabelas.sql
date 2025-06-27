@@ -1,5 +1,5 @@
 -- Banco de dados Vacinação: Criação das tabelas
---Questão 1
+-- Questão 1
 -- Locais
 create table pais(
     id INT AUTO_INCREMENT PRIMARY KEY,
